@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Noemi & Francesco — RSVP</title>
+  <meta name="description" content="RSVP matrimonio — conferma presenza e segnala allergie" />
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:18px;background:#fffaf6;color:#111}
+    .container{max-width:720px;margin:0 auto}
+    .card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,0.06)}
+    label{display:block;margin-top:10px;font-weight:600}
+    input,textarea,select{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:1px solid #e6e6e6}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    .btn{margin-top:12px;padding:10px 16px;border:0;border-radius:8px;background:#2c7a7b;color:#fff;font-weight:700;cursor:pointer}
+    .small{font-size:13px;color:#666;margin-top:6px}
+    .hint{font-size:13px;color:#666}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Noemi & Francesco — RSVP</h1>
+    <p class="hint">Conferma la tua presenza il <strong>04/07/2026</strong> e segnalaci allergie o intolleranze.</p>
+
+    <div class="card">
+      <!-- Form collegato a Formspree -->
+      <form id="rsvpForm" action="https://formspree.io/f/mnnbeogd" method="POST">
+        <label for="name">Nome e Cognome *</label>
+        <input id="name" name="Nome" required placeholder="Es. Maria Rossi" />
+
+        <div class="row">
+          <div class="col">
+            <label for="email">Email *</label>
+            <input id="email" name="_replyto" type="email" required placeholder="tua@email.it" />
+          </div>
+          <div class="col">
+            <label for="phone">Telefono</label>
+            <input id="phone" name="Telefono" placeholder="+39 333 0000000" />
+          </div>
+        </div>
+
+        <label>Parteciperai? *</label>
+        <select name="Parteciperai" required>
+          <option value="">Seleziona…</option>
+          <option value="Si">Sì, confermo</option>
+          <option value="No">Non potrò partecipare</option>
+          <option value="Forse">Forse</option>
+        </select>
+
+        <label for="guests">Numero di persone (incluso te)</label>
+        <select id="guests" name="NumeroPersone">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+
+        <label for="diet">Allergie / Intolleranze / Esigenze</label>
+        <textarea id="diet" name="Allergie" rows="4" placeholder="Es. intolleranza al lattosio, allergia alle arachidi..."></textarea>
+
+        <label for="note">Note (opzionale)</label>
+        <textarea id="note" name="Note" rows="3" placeholder="Es. preferenze tavolo..."></textarea>
+
+        <!-- anti-spam (honeypot) -->
+        <input type="text" name="_gotcha" style="display:none" />
+
+        <button type="submit" class="btn">Invia RSVP</button>
+        <p class="small">Riceverai una conferma via email (se fornita).</p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
